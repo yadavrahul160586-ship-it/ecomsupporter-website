@@ -304,3 +304,59 @@ body{background:#edf3fc}
  .bilingual-headline .headline-english{animation:none;opacity:1;position:relative}
  .bilingual-headline .headline-hindi{display:none;animation:none}
 }
+
+
+/* Rotating bilingual message inside the hero dashboard card */
+.growth-bilingual{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ position:relative;
+ min-height:4.4em;
+}
+.growth-bilingual .growth-english,
+.growth-bilingual .growth-hindi{
+ grid-area:1 / 1;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:8px;
+ width:100%;
+ margin:0;
+ font-size:inherit;
+}
+.growth-bilingual .growth-english{animation:growthEnglishSwap 8s ease-in-out infinite}
+.growth-bilingual .growth-hindi{
+ font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif;
+ animation:growthHindiSwap 8s ease-in-out infinite;
+}
+.growth-bilingual span{
+ display:block;
+ color:#d9e8ff;
+ font-size:13px;
+ line-height:1.5;
+ font-weight:600;
+}
+.growth-bilingual strong{
+ display:block;
+ color:#fff;
+ font-size:clamp(16px,1.5vw,19px);
+ line-height:1.45;
+ font-weight:800;
+}
+.growth-bilingual .growth-hindi span{font-size:13px}
+.growth-bilingual .growth-hindi strong{font-size:clamp(15px,1.4vw,18px);line-height:1.55}
+@keyframes growthEnglishSwap{
+ 0%,40%{opacity:1;transform:translateY(0);filter:blur(0)}
+ 48%,92%{opacity:0;transform:translateY(-8px);filter:blur(2px)}
+ 100%{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes growthHindiSwap{
+ 0%,44%{opacity:0;transform:translateY(9px);filter:blur(2px)}
+ 54%,88%{opacity:1;transform:translateY(0);filter:blur(0)}
+ 98%,100%{opacity:0;transform:translateY(-7px);filter:blur(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .growth-bilingual{min-height:0}
+ .growth-bilingual .growth-english{animation:none;position:relative;opacity:1}
+ .growth-bilingual .growth-hindi{display:none;animation:none}
+}
