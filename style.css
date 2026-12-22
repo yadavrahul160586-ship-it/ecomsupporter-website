@@ -19,3 +19,10 @@
 @media(max-width:520px){
   .brand-mark{width:48px;height:48px;font-size:15px !important}
 }
+
+
+/* Amazon wordmark logo on a clean white tile */
+.service-card .amazon-icon{width:100px;height:62px;border-radius:9px;background:#fff;border:1px solid #e5e7eb;padding:5px;overflow:hidden}
+.service-card .amazon-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.amazon-platform-logo{width:100px;height:62px;border-radius:9px;background:#fff;border:1px solid #e5e7eb;padding:4px;overflow:hidden}
+.amazon-platform-logo img{width:100%;height:100%;object-fit:contain;display:block}
