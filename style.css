@@ -188,3 +188,42 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
  .bilingual-headline .headline-hindi{animation:none;opacity:1;transform:none;filter:none}
 }
+
+
+/* Alternate the hero headline in the same space: English first, then Hindi. */
+.bilingual-headline{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:0;
+ position:relative;
+}
+.bilingual-headline .headline-english,
+.bilingual-headline .headline-hindi{
+ grid-area:1 / 1;
+ align-self:start;
+ margin:0;
+}
+.bilingual-headline .headline-english{
+ opacity:1;
+ animation:englishSwap 8s ease-in-out infinite;
+}
+.bilingual-headline .headline-hindi{
+ opacity:0;
+ border-top:0;
+ padding-top:0;
+ animation:hindiSwap 8s ease-in-out infinite;
+}
+@keyframes englishSwap{
+ 0%,40%{opacity:1;transform:translateY(0);filter:blur(0)}
+ 48%,92%{opacity:0;transform:translateY(-12px);filter:blur(3px)}
+ 100%{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes hindiSwap{
+ 0%,44%{opacity:0;transform:translateY(14px);filter:blur(3px)}
+ 54%,88%{opacity:1;transform:translateY(0);filter:blur(0)}
+ 98%,100%{opacity:0;transform:translateY(-10px);filter:blur(3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bilingual-headline .headline-english{animation:none;opacity:1;position:relative}
+ .bilingual-headline .headline-hindi{display:none;animation:none}
+}
