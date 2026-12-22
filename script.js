@@ -15,3 +15,15 @@ if(enquiryForm){
     else{status.textContent='Your enquiry has been prepared in WhatsApp. Please press Send there to submit it.';}
   });
 }
+/* Lightweight scroll reveal for content cards; respects reduced-motion preferences. */
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const selectors='.service-card,.price-card,.platform-block,.value-card,.about-panel,.contact-item,.section-heading,.check-list,.cta-box';
+  const items=document.querySelectorAll(selectors);
+  if(!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('is-visible'));return;}
+  items.forEach((el,i)=>{el.classList.add('reveal-on-scroll');el.style.transitionDelay=(Math.min(i%4,3)*90)+'ms';});
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  items.forEach(el=>observer.observe(el));
+})();
