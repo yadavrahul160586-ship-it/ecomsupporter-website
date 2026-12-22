@@ -227,3 +227,80 @@ body{overflow-x:hidden}
  .bilingual-headline .headline-english{animation:none;opacity:1;position:relative}
  .bilingual-headline .headline-hindi{display:none;animation:none}
 }
+
+
+/* ===== More visible brand colours + matched bilingual headline footprint ===== */
+/* Give the page a noticeable, cohesive cool-blue/lilac canvas while keeping text contrast high. */
+body{background:#edf3fc}
+.hero{
+ background:
+  radial-gradient(ellipse at 82% 12%,rgba(255,180,35,.27),transparent 30%),
+  radial-gradient(ellipse at 8% 88%,rgba(76,133,235,.24),transparent 36%),
+  linear-gradient(125deg,#eaf2ff 0%,#e5edfb 48%,#f1eaff 100%);
+}
+.section.light{
+ background:
+  radial-gradient(circle at 8% 15%,rgba(79,139,238,.15),transparent 28%),
+  linear-gradient(145deg,#e6efff 0%,#edf0ff 52%,#f4ebff 100%);
+}
+.section:not(.light){background:linear-gradient(180deg,#fff 0%,#f7faff 100%)}
+.cta-section{
+ background:
+  radial-gradient(circle at 12% 20%,rgba(255,177,28,.2),transparent 30%),
+  linear-gradient(130deg,#e3edff,#e9e5fb 58%,#f8eddf);
+}
+.platform-block{background:linear-gradient(145deg,#fff 0%,#f5f8ff 100%)}
+.service-card:nth-child(1){background:linear-gradient(145deg,#fff 48%,#fff1d6)}
+.service-card:nth-child(2){background:linear-gradient(145deg,#fff 48%,#e8f1ff)}
+.service-card:nth-child(3){background:linear-gradient(145deg,#fff 48%,#fbeafa)}
+
+/* Both language versions share the exact same headline-sized frame. */
+.bilingual-headline{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ position:relative;
+ min-height:2.35em;
+}
+.bilingual-headline .headline-english,
+.bilingual-headline .headline-hindi{
+ grid-area:1 / 1;
+ width:100%;
+ max-width:100%;
+ margin:0;
+ padding:0;
+ align-self:start;
+ font-size:inherit;
+ font-weight:inherit;
+ line-height:inherit;
+ letter-spacing:inherit;
+}
+.bilingual-headline .headline-english{animation:englishSwap 8s ease-in-out infinite}
+.bilingual-headline .headline-hindi{
+ border:0;
+ color:#142f55;
+ font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif;
+ font-size:clamp(32px,4.8vw,62px);
+ font-weight:800;
+ line-height:1.22;
+ letter-spacing:-.045em;
+ animation:hindiSwap 8s ease-in-out infinite;
+}
+.bilingual-headline .headline-hindi span{
+ display:block;
+ color:#d88900;
+ background:none;
+ -webkit-text-fill-color:currentColor;
+}
+@media(max-width:800px){
+ .bilingual-headline{min-height:2.5em}
+ .bilingual-headline .headline-hindi{font-size:clamp(29px,7vw,40px);line-height:1.28}
+}
+@media(max-width:520px){
+ .bilingual-headline{min-height:2.65em}
+ .bilingual-headline .headline-hindi{font-size:clamp(26px,7.1vw,34px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .bilingual-headline{min-height:0}
+ .bilingual-headline .headline-english{animation:none;opacity:1;position:relative}
+ .bilingual-headline .headline-hindi{display:none;animation:none}
+}
